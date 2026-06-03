@@ -19,6 +19,9 @@ __pycache__/
 # Generated graphify outputs
 graphify-out/
 
+# Collection cache (raw API data, not for repo)
+.collection_cache.json
+
 # OS files
 .DS_Store
 Thumbs.db
