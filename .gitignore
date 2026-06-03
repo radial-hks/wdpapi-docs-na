@@ -18,6 +18,8 @@ __pycache__/
 
 # Generated graphify outputs
 graphify-out/
+WDP-需求评估报告/
+reports/
 
 # Collection cache (raw API data, not for repo)
 .collection_cache.json

@@ -16,6 +16,18 @@
 
 **总计 7 个 SDK，225 篇接口文档。**
 
+## 需求评估能力
+
+本仓库不仅保存接口文档，也包含一个最小可用的“基于接口文档的需求实现评估”工作流：
+
+- 使用 Graphify 将 API 文档构建为本地知识图谱。
+- 使用 `.github/agents/`、`.github/skills/`、`.github/prompts/` 中的 Copilot 自定义文件，把用户需求拆解为能力单元。
+- 通过 `.github/skills/api-requirement-assessment/scripts/query_graph.py` 查询 `graphify-out/graph.json`，再回读本地 Markdown 文档确认 API 证据。
+- 输出 `✅ 标准 API 可实现`、`⚠️ 标准 API + 前端/平台/数据编排辅助`、`❌ 需要定制开发` 三类评估结论。
+- 将评估报告保存到 `reports/需求评估/`。
+
+完整设计、Graphify 安装使用、Agent/Skill 分工和最小闭环说明见：[docs/基于接口文档的需求评估最简实现.md](docs/基于接口文档的需求评估最简实现.md)。
+
 ## 模块说明
 
 - **WDP API** — 三维云渲染核心 API：场景初始化、相机控制、实体/覆盖物、图层模型、材质、点聚合、功能组件
@@ -36,6 +48,10 @@ BIMAPI/          # BIM API 文档 (v2.2.2, 42 篇)
 TIMAPI/          # TIM API 文档 (v2.5.1, 18 篇)
 WIMAPI/          # WIM API 文档 (v2.0.4, 36 篇)
 AESRTAPI/        # AESRT API 文档 (v2.1.0, 14 篇)
+.github/         # Copilot Agent / Skill / Prompt 定制
+docs/            # 仓库使用与需求评估设计文档
+reports/         # 需求评估输出目录（默认本地忽略）
+graphify-out/    # Graphify 图谱输出目录（默认本地忽略）
 COLLECTION-METHOD.md  # 采集方法与建议文档
 pyproject.toml   # Python 项目元数据
 uv.lock          # Python 工具依赖锁文件
